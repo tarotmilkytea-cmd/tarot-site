@@ -45,13 +45,17 @@ test('every route ships its actual H1, unique metadata, valid schema and working
   assert.ok((await readFile('dist/robots.txt', 'utf8')).includes('Sitemap:'));
 });
 
-test('sample is clearly illustrative and related products follow the reading CTA', async () => {
+test('real samples are clearly scoped and related products follow the reading CTA', async () => {
   const home = await readFile('dist/index.html', 'utf8');
   assert.ok(home.indexOf('id="sample-heading"') < home.indexOf('id="testimonials-title"'));
   assert.ok(home.indexOf('class="closing ') < home.indexOf('id="restree"'));
   assert.ok(home.indexOf('class="closing ') < home.indexOf('id="journals"'));
   const sample = await readFile('dist/sample-readings/index.html', 'utf8');
-  assert.ok(sample.includes('not a real client reading'));
+  assert.ok(sample.includes('actual Tarot Milky Tea readings'));
+  assert.ok(sample.includes('not a promised length'));
+  assert.ok(sample.includes('/samples/deep-dive-excerpt.pdf'));
+  assert.ok(!sample.includes('fictional example'));
+  for (const match of sample.matchAll(/(?:src|href)="(\/samples\/[^"]+)"/g)) assert.ok((await readFile(join('dist', match[1]))).length > 0);
 });
 
 test('analytics deduplicates views, allows no purchase event and sends no customer data', () => {
