@@ -19,7 +19,7 @@ export function trackReading(event, product) {
   window.dataLayer = window.dataLayer || [];
   const parameters = {
     service_id: product?.id || 'unselected',
-    value: product?.price ?? null,
+    listed_price: product?.price ?? null,
     currency: 'USD',
   };
   window.dataLayer.push({ event, ...parameters });
