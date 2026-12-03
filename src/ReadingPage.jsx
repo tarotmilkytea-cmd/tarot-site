@@ -1,6 +1,6 @@
 import { allProducts } from './data.js';
 import { ProductCard } from './App.jsx';
-import { BookingLink } from './booking.jsx';
+import { BookingLink, useReadingView } from './booking.jsx';
 import { ReadingPaths } from './ReadingSections.jsx';
 
 const byId = id => allProducts.find(product => product.id === id);
@@ -31,7 +31,8 @@ function Services({ ids }) {
 
 function YearAhead() {
   const product = byId('year-ahead-2027');
-  return <><header className="detail-hero"><p className="eyebrow">2027 Year Ahead · Your Cosmic Map</p><h1>Your 2027, read through your <em>birth chart and tarot.</em></h1><p>A personal, month-by-month reading for the year ahead. Charlotte brings together your transits, key dates and a twelve-card spread so you can return to your reading as the year unfolds.</p><p className="detail-facts">${product.price} USD · PDF by email · Within {product.time} after payment</p><BookingLink product={product}>Request my 2027 reading · ${product.price} ↗</BookingLink></header>
+  const offerRef = useReadingView(product);
+  return <><header className="detail-hero" ref={offerRef}><p className="eyebrow">2027 Year Ahead · Your Cosmic Map</p><h1>Your 2027, read through your <em>birth chart and tarot.</em></h1><p>A personal, month-by-month reading for the year ahead. Charlotte brings together your transits, key dates and a twelve-card spread so you can return to your reading as the year unfolds.</p><p className="detail-facts">${product.price} USD · PDF by email · Within {product.time} after payment</p><BookingLink product={product}>Request my 2027 reading · ${product.price} ↗</BookingLink></header>
     <section className="detail-section detail-columns"><div><h2>Twelve months, with room for your life.</h2><p>Choose Love, Career or Overall. A year-ahead reading gives you a wider view of the themes you want to explore, with monthly dates to revisit as your circumstances change.</p><p>It suits a new chapter, a year of decisions, or someone who likes having one written reference for the months ahead. It offers symbolic perspective, not a fixed schedule of events or a promise of an outcome.</p></div><div className="sample-paper"><h3>Inside your Cosmic Map</h3><ul>{product.details.slice(0, 4).map(text => <li key={text}>{text}</li>)}</ul><p>Tell Charlotte your focus in the form’s question field or when she emails to confirm your details.</p></div></section>
     <section className="detail-section"><h2>What to prepare</h2><p>Have your birth date, birth time and birthplace ready for Charlotte’s follow-up. If the time is unknown, say so: houses and some Moon interpretations may be limited. Add the area you would most like to explore, rather than trying to fit every question into one year.</p><p>Deep Dive (${byId('deep-dive').price}) explores three months in more depth. Your Cosmic Map (${product.price}) covers all twelve months.</p><p><a href="/sample-readings/">See an illustrative written reading</a> to get a feel for the tone. It is a short tarot example, not a complete Year Ahead report.</p></section><Process /><FAQs year /><section className="detail-section detail-final"><h2>A new year, your own questions.</h2><BookingLink product={product}>Request my Cosmic Map · ${product.price} ↗</BookingLink><p>15 Year Ahead bookings per month. Booking closes January 31, 2027.</p></section></>;
 }

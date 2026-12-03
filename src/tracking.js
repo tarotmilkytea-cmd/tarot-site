@@ -3,7 +3,7 @@ export const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSelJ-7i3LZ2wf1
 export function bookingUrl(product) {
   if (!product) return FORM_URL;
   if (!product.formChoice) throw new Error(`Missing form choice: ${product.id}`);
-  return `${FORM_URL}?usp=pp_url&entry.930116636=${encodeURIComponent(product.formChoice)}`;
+  return `${FORM_URL}?usp=pp_url&srd=true&entry.930116636=${encodeURIComponent(product.formChoice)}`;
 }
 
 const viewed = new Set();

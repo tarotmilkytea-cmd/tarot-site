@@ -16,7 +16,7 @@ The build timestamp is passed to the first client render to prevent hydration mi
 
 ## Booking
 
-All 14 service buttons prefill `entry.930116636`. Exact option values were checked against the public form on December 3, 2026. Google Forms matches the entire label, not our service ID: changing an option in Forms requires updating its `formChoice` in `src/data.js` in the same release. Do not infer labels from marketing headings.
+Product links include Google Forms’ observed `srd=true` continue-with-prefill parameter, avoiding a restored prior draft overriding the selected service. All 14 service buttons prefill `entry.930116636`. Exact option values were checked against the public form on December 3, 2026. Google Forms matches the entire label, not our service ID: changing an option in Forms requires updating its `formChoice` in `src/data.js` in the same release. Do not infer labels from marketing headings.
 
 The existing form includes legacy wording (`Their True Feelings`, `BEST SELLER`, `Stay/Go Verdict`). This release preserves exact labels for working prefill, does not assert these as new site claims, and explains the $35 scope on the relationship page. Deep Dive card count now matches the form's 10 cards.
 

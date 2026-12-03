@@ -12,6 +12,7 @@ test('all fourteen services have unique prefilled booking choices with matching 
   for (const product of allProducts) {
     const url = new URL(bookingUrl(product));
     assert.equal(url.hostname, 'docs.google.com');
+    assert.equal(url.searchParams.get('srd'), 'true');
     assert.equal(url.searchParams.get('entry.930116636'), product.formChoice);
     assert.ok(product.formChoice.startsWith(`$${product.price} `), product.id);
   }
