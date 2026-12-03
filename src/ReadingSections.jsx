@@ -5,7 +5,7 @@ export const readingPaths = [
 ];
 
 export function ReadingPaths() {
-  return <section className="reading-paths section-pad" aria-labelledby="paths-heading">
+  return <section className="reading-paths section-pad" aria-labelledby="paths-heading" data-analytics-section="readingsections-1">
     <p className="eyebrow">Start with what is on your mind</p>
     <h2 id="paths-heading">A little room for <em>your question.</em></h2>
     <div className="path-grid">{readingPaths.map(path => <a key={path.href} href={path.href} className="path-card">
@@ -15,7 +15,7 @@ export function ReadingPaths() {
 }
 
 export function SamplePreview() {
-  return <section className="sample-preview section-pad" aria-labelledby="sample-heading">
+  return <section className="sample-preview section-pad" aria-labelledby="sample-heading" data-analytics-section="readingsections-2">
     <div><p className="eyebrow">Real readings · personal details removed</p><h2 id="sample-heading">A reading you can <em>return to.</em></h2>
       <p>Look inside actual readings by Charlotte. See original PDF pages, the questions different reports explore, and how a reading closes with something to take into your day.</p>
       <a className="text-link" href="/sample-readings/">Explore real reading samples ↗</a></div>

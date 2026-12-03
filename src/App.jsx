@@ -122,7 +122,7 @@ export default function TarotMilkyTeaShop({ buildTime }) {
     </header>
 
     <main>
-      <section className="journey" id="home" ref={journeyRef} aria-labelledby="hero-title">
+      <section className="journey" id="home" ref={journeyRef} aria-labelledby="hero-title" data-analytics-section="home">
         <div className="hero-stage">
           <picture><source media="(max-width: 760px)" srcSet="/images/coquette-tea-mobile.webp"/><img className="hero-art" src="/images/coquette-tea.webp" width="1536" height="1024" fetchPriority="high" alt="Blue floral porcelain filled with milk tea, a satin bow, pearls and tarot cards beside blue roses in a sunlit tea room." /></picture>
           <div className="hero-wash" aria-hidden="true" />
@@ -135,7 +135,7 @@ export default function TarotMilkyTeaShop({ buildTime }) {
 
       <ReadingPaths />
 
-      <section className="welcome section-pad" id="welcome" data-reveal>
+      <section className="welcome section-pad" id="welcome" data-reveal data-analytics-section="welcome">
         <Ribbon/>
         <p className="eyebrow">01 — Make yourself at home</p>
         <h2>You don’t have to have<br/><em>it all figured out.</em></h2>
@@ -143,12 +143,12 @@ export default function TarotMilkyTeaShop({ buildTime }) {
         <div className="welcome-signature">a cup of comfort, a little cosmic perspective</div>
       </section>
 
-      <section className="year-ahead-section section-pad" id="year-ahead" aria-labelledby="year-ahead-title">
+      <section className="year-ahead-section section-pad" id="year-ahead" aria-labelledby="year-ahead-title" data-analytics-section="year-ahead">
         <div className="year-ahead-copy"><p className="eyebrow">A new year, room for your story</p><h2 id="year-ahead-title">Your 2027,<br/><em>one month at a time.</em></h2><p>You may not need another resolution.<br/>You may need a little room to see what comes next.</p><p><strong>2027 Year Ahead: Your Cosmic Map</strong> brings together twelve months of personal transit timing, monthly key dates, and a twelve-card monthly spread.</p><p><a className="text-link" href="/readings/2027-year-ahead/">Explore the full 2027 reading <Arrow /></a></p><p className="year-ahead-focus">Choose your focus: <strong>Love · Career · Overall</strong></p><p className="small-note">Tell me your focus in the form’s question field, or when I email to confirm your details.</p></div>
         <div className="year-ahead-offer" ref={yearAheadRef}><p className="year-ahead-year" aria-hidden="true">2027</p><div className="product-heading"><h3>Your Cosmic Map</h3><p className="price">$99<span>USD</span></p></div><ul><li>12 months of personal transits</li><li>Month-by-month key dates</li><li>12 tarot cards, one for each month</li></ul><p>Delivered as a PDF within <strong>10 days</strong> after payment is confirmed.</p>{yearAheadBonusActive && <p className="year-ahead-bonus">Request by December 15, 2026, 11:59 p.m. ET, and your reading also comes with a feelings-journal PDF and a one-page 2027 key dates calendar.</p>}<BookingLink product={yearAhead}>Request my 2027 Cosmic Map <Arrow/></BookingLink><p className="small-note">15 Year Ahead bookings per month.<br/>Booking closes January 31, 2027.</p><p className="year-ahead-compare">Deep Dive ($85) explores three months in depth.<br/>Year Ahead ($99) maps the full twelve months.</p></div>
       </section>
 
-      <section className="readings-section section-pad" id="readings" aria-labelledby="readings-title">
+      <section className="readings-section section-pad" id="readings" aria-labelledby="readings-title" data-analytics-section="readings">
         <div className="section-intro" data-reveal><p className="eyebrow">02 — What’s on your heart?</p><h2 id="readings-title">A reading for<br/><em>your chapter.</em></h2><p>A first question, a deeper understanding, or a new chapter.<br/>Find the reading that meets you where you are.</p></div>
         <div className="audience-choices" id="returning" aria-label="Choose your reading journey">{[['first','Your first reading','Start with a question or explore your direction.'],['returning','Welcome back','A new month, a changed situation, a fresh question.']].map(([value,title,description]) => <button key={value} aria-pressed={audience === value} aria-controls="reading-results" onClick={() => chooseAudience(value)}><i className="selection-state" aria-hidden="true">{audience === value ? "✓ Selected" : ""}</i><span>{title}</span><small>{description}</small></button>)}</div>
         <div className="concern-grid" aria-label="Filter readings by topic">{concerns.map(c => <button key={c.id} aria-pressed={activeConcern === c.id} aria-controls="reading-results" onClick={() => chooseConcern(c.id)}><i className="selection-state" aria-hidden="true">{activeConcern === c.id ? "✓ Selected" : ""}</i><Symbol kind={c.id}/><span>{c.label.replace('Life purpose & direction','Life & purpose')}</span><small>{c.sub}</small></button>)}</div>
@@ -165,14 +165,14 @@ export default function TarotMilkyTeaShop({ buildTime }) {
 
 
       <SamplePreview />
-      <section className="testimonials-section section-pad" aria-labelledby="testimonials-title" data-reveal><p className="eyebrow">Words from the other side of the table</p><h2 id="testimonials-title">A little more <em>clarity.</em></h2><div className="testimonials-grid">{testimonials.map(t => <figure key={t.name}><span className="quote-mark" aria-hidden="true">“</span><blockquote>{t.text}</blockquote><figcaption>{t.name}<span>{t.type}</span></figcaption></figure>)}</div></section>
+      <section className="testimonials-section section-pad" aria-labelledby="testimonials-title" data-reveal data-analytics-section="app-5"><p className="eyebrow">Words from the other side of the table</p><h2 id="testimonials-title">A little more <em>clarity.</em></h2><div className="testimonials-grid">{testimonials.map(t => <figure key={t.name}><span className="quote-mark" aria-hidden="true">“</span><blockquote>{t.text}</blockquote><figcaption>{t.name}<span>{t.type}</span></figcaption></figure>)}</div></section>
 
-      <section className="about-section section-pad" id="about" data-reveal><div className="about-card" aria-hidden="true"><Ribbon/><Symbol/><span>The reader</span><em>Charlotte</em><div className="about-card-lines">The stars · the cards<br/>your story</div></div><div className="about-copy"><p className="eyebrow">03 — Your reader, Charlotte</p><h2>A real person.<br/><em>Room for your story.</em></h2><p>Tarot Milky Tea is Charlotte’s home for personal tarot, astrology and Symbolon readings, delivered by email.</p><p>I help people at life’s crossroads through astrology, tarot and Symbolon — bringing a little perspective to the questions that stay with you.</p><p>I personally pull your cards, explore your birth chart with professional software, and write your reading around your story. A thoughtful exchange, from one person to another.</p><p><a className="text-link" href="/about-charlotte/">Meet Charlotte and Tarot Milky Tea <Arrow/></a></p><p><a className="text-link" href={INSTAGRAM_URL} target="_blank" rel="me noopener noreferrer">Instagram · @tarot.milkytea <Arrow/></a></p><a className="text-link" href="https://medium.com/@tarotmilkytea" target="_blank" rel="noopener noreferrer">Read my stories on Medium <Arrow/></a></div></section>
-
-
+      <section className="about-section section-pad" id="about" data-reveal data-analytics-section="about"><div className="about-card" aria-hidden="true"><Ribbon/><Symbol/><span>The reader</span><em>Charlotte</em><div className="about-card-lines">The stars · the cards<br/>your story</div></div><div className="about-copy"><p className="eyebrow">03 — Your reader, Charlotte</p><h2>A real person.<br/><em>Room for your story.</em></h2><p>Tarot Milky Tea is Charlotte’s home for personal tarot, astrology and Symbolon readings, delivered by email.</p><p>I help people at life’s crossroads through astrology, tarot and Symbolon — bringing a little perspective to the questions that stay with you.</p><p>I personally pull your cards, explore your birth chart with professional software, and write your reading around your story. A thoughtful exchange, from one person to another.</p><p><a className="text-link" href="/about-charlotte/">Meet Charlotte and Tarot Milky Tea <Arrow/></a></p><p><a className="text-link" href={INSTAGRAM_URL} target="_blank" rel="me noopener noreferrer">Instagram · @tarot.milkytea <Arrow/></a></p><a className="text-link" href="https://medium.com/@tarotmilkytea" target="_blank" rel="noopener noreferrer">Read my stories on Medium <Arrow/></a></div></section>
 
 
-      <section className="booking-section section-pad" id="how-it-works" data-reveal>
+
+
+      <section className="booking-section section-pad" id="how-it-works" data-reveal data-analytics-section="how-it-works">
         <p className="eyebrow">04 — From your question to your inbox</p><h2>Simple, personal,<br/><em>at your pace.</em></h2>
         <div className="booking-steps"><div><span>01</span><h3>Choose your reading</h3><p>Find the reading that feels right and send your request through the Google Form.</p></div><div><span>02</span><h3>A note from Charlotte</h3><p>I’ll email your PayPal link and the personal questions or birth details needed for your reading.</p></div><div><span>03</span><h3>A little clarity, delivered</h3><p>After payment is confirmed, I prepare your reading and send it to your inbox within its listed delivery window.</p></div></div>
         <BookingLink className="button">Send a reading request <Arrow/></BookingLink><p className="small-note">No payment is taken in the booking form.</p>
@@ -180,7 +180,7 @@ export default function TarotMilkyTeaShop({ buildTime }) {
 
 
 
-      {showAdult && <section id="after-dark-readings" className="after-dark-section section-pad" aria-labelledby="after-dark-title">
+      {showAdult && <section id="after-dark-readings" className="after-dark-section section-pad" aria-labelledby="after-dark-title" data-analytics-section="after-dark-readings">
         <div className="after-dark-intro" data-reveal><div className="after-dark-photo"><img src="/images/after-dark.webp" width="1122" height="1402" loading="lazy" alt="Blue roses, candlelight, milk tea and a fan of tarot cards."/><span>The quieter questions</span></div><div className="after-dark-copy"><p className="eyebrow">The After Dark collection · 18+</p><h2 id="after-dark-title">A softer space<br/>for <em>desire.</em></h2><p>For the chemistry you feel, the attachment you’re untangling, and the intimacy you hope for.</p><p>Two private Symbolon readings to explore your questions with curiosity and care.</p><a className="text-link" href="#after-dark-options">Find your After Dark reading <span aria-hidden="true">↓</span></a></div></div>
         <div className="product-grid adult-grid" id="after-dark-options">{allProducts.filter(p => p.adult).map(p => <ProductCard key={p.id} product={p}/>)}</div>
         <div className="adult-notes"><p>For adults 18+ only, including anyone discussed. Symbolic readings cannot verify another person’s private thoughts, sexual preferences, consent or future actions.</p><p>Charlotte follows up by email with your PayPal link, age confirmation and personal questions. Cosmic Chemistry also uses your birth date, time (or “unknown”) and place. Partner details are optional and should only be shared with permission.</p></div>
@@ -188,9 +188,9 @@ export default function TarotMilkyTeaShop({ buildTime }) {
 
 
 
-      <section className="faq-section section-pad" id="faq"><div><p className="eyebrow">Before you settle in</p><h2>A few things<br/><em>you might wonder.</em></h2><p>Something else on your mind?<br/><a href="mailto:tarotmilkytea@gmail.com">Email Charlotte <Arrow/></a></p></div><div className="faq-list">{faqs.map(([q,a]) => <details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></section>
+      <section className="faq-section section-pad" id="faq" data-analytics-section="faq"><div><p className="eyebrow">Before you settle in</p><h2>A few things<br/><em>you might wonder.</em></h2><p>Something else on your mind?<br/><a href="mailto:tarotmilkytea@gmail.com">Email Charlotte <Arrow/></a></p></div><div className="faq-list">{faqs.map(([q,a]) => <details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></section>
 
-      <section className="closing section-pad" data-reveal><Ribbon/><p className="eyebrow">There’s a seat for you here</p><h2>Let’s begin<br/><em>with your story.</em></h2><BookingLink className="button">Book your reading <Arrow/></BookingLink><div className="closing-paths"><a href="#readings" onClick={() => chooseAudience('first')}>New here? Find your first reading.</a><a href="#returning" onClick={() => chooseAudience('returning')}>Returning? Find your next chapter.</a></div></section>
+      <section className="closing section-pad" data-reveal data-analytics-section="app-10"><Ribbon/><p className="eyebrow">There’s a seat for you here</p><h2>Let’s begin<br/><em>with your story.</em></h2><BookingLink className="button">Book your reading <Arrow/></BookingLink><div className="closing-paths"><a href="#readings" onClick={() => chooseAudience('first')}>New here? Find your first reading.</a><a href="#returning" onClick={() => chooseAudience('returning')}>Returning? Find your next chapter.</a></div></section>
         <aside className="restree-feature" id="restree" aria-labelledby="restree-heading">
           <div className="restree-collage">
             <p className="restree-small-note" aria-hidden="true">little moments,<br/><em>worth keeping.</em><span>♡</span></p>

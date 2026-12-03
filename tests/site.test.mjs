@@ -66,7 +66,17 @@ test('analytics deduplicates views, allows no purchase event and sends no custom
   trackReading('select_reading', product);
   trackReading('begin_request', product);
   trackReading('payment_confirmed', product);
-  assert.deepEqual(window.dataLayer.map(item => item.event), ['view_reading', 'select_reading', 'begin_request']);
-  for (const event of window.dataLayer) assert.deepEqual(Object.keys(event), ['event', 'service_id', 'value', 'currency']);
+  const queuedEvents = window.dataLayer.filter(item => item.event);
+  const gaEvents = window.dataLayer.filter(item => item[0] === 'event');
+  assert.equal(gaEvents.length, 3);
+  assert.deepEqual(gaEvents.map(item => item[1]), ['view_reading', 'select_reading', 'begin_request']);
+  for (const event of gaEvents) {
+    assert.equal(event[2].send_to, 'G-PQYYEZXW40');
+    assert.equal(event[2].email, undefined);
+    assert.equal(event[2].question, undefined);
+    assert.equal(event[2].birthDate, undefined);
+  }
+  assert.deepEqual(queuedEvents.map(item => item.event), ['view_reading', 'select_reading', 'begin_request']);
+  for (const event of queuedEvents) assert.deepEqual(Object.keys(event), ['event', 'service_id', 'value', 'currency']);
   delete global.window;
 });

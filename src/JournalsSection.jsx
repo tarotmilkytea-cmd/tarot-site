@@ -16,7 +16,7 @@ function OrderLink({ name, price, children }) {
 
 export default function JournalsSection() {
   return (
-    <section className="journals-section section-pad" id="journals" aria-labelledby="journals-title">
+    <section className="journals-section section-pad" id="journals" aria-labelledby="journals-title" data-analytics-section="journals">
       <h2 id="journals-title">Journals, Books &amp; Symbolon Readings</h2>
       <p style={{textAlign: 'center', margin: '0 auto 2rem', maxWidth: '56ch'}}>Choose a digital title or personal reading below to request it by email. Charlotte will reply with payment and delivery details.</p>
       <div className="journals-grid">

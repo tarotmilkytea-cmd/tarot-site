@@ -1,3 +1,4 @@
+import { sendAnalytics } from './analytics.js';
 export const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSelJ-7i3LZ2wf1vKZ_6TmMQgqf8_xDccEDgW-a6mhQAo6Ukgw/viewform';
 
 export function bookingUrl(product) {
@@ -16,10 +17,11 @@ export function trackReading(event, product) {
   }
   // Allowlisted fields only: never pass the question, email, birth data or URL query.
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event,
+  const parameters = {
     service_id: product?.id || 'unselected',
     value: product?.price ?? null,
     currency: 'USD',
-  });
+  };
+  window.dataLayer.push({ event, ...parameters });
+  sendAnalytics(event, parameters);
 }
