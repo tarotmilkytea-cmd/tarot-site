@@ -23,6 +23,7 @@ export const allProducts = [
   },
   {
     id: "quick-check",
+    formChoice: "$9 Quick-Check - Single YES/NO Question (24hr Email Answer)",
     bestFor: "One focused question",
     name: "Quick-Check",
     price: 9,
@@ -36,6 +37,7 @@ export const allProducts = [
   },
   {
     id: "quick-glimpse",
+    formChoice: "$25 Quick Glimpse - Sun/Moon/Rising + 3-Card Spread (3-Day PDF)",
     bestFor: "A brief chart introduction",
     name: "Quick Cosmic Glimpse",
     price: 25,
@@ -49,6 +51,7 @@ export const allProducts = [
   },
   {
     id: "whats-on-their-mind",
+    formChoice: "$35 What's On Their Mind - Symbolon 3+1, Their True Feelings (3-Day PDF)",
     bestFor: "Making sense of mixed signals",
     name: "What's On Their Mind",
     price: 35,
@@ -62,6 +65,7 @@ export const allProducts = [
   },
   {
     id: "after-dark-desire",
+    formChoice: "$49 After Dark: Desire & Chemistry (18+) — 5 Symbolon Cards, 5-Page PDF, Within 5 Days",
     name: "After Dark: Desire & Chemistry",
     price: 49,
     time: "5 days",
@@ -77,6 +81,7 @@ export const allProducts = [
   },
   {
     id: "after-dark-cosmic",
+    formChoice: "$99 After Dark: Cosmic Chemistry (18+) — 9 Symbolon Cards + Astrology, 10-Page PDF, Within 10 Days",
     name: "After Dark: Cosmic Chemistry",
     price: 99,
     time: "10 days",
@@ -92,6 +97,7 @@ export const allProducts = [
   },
   {
     id: "cosmic-clarity",
+    formChoice: "$49 Cosmic Clarity ⭐ BEST SELLER - Full Chart + 5-Card Spread + This Month's Dates (5-Day PDF)",
     bestFor: "A crossroads or repeating pattern",
     name: "Cosmic Clarity",
     price: 49,
@@ -105,6 +111,7 @@ export const allProducts = [
   },
   {
     id: "venus-rx-love-audit",
+    formChoice: "$69 Venus Rx Love Audit - Natal Venus + Retrograde Transit + Tarot (7-Day PDF)",
     bestFor: "Revisit your relationship patterns",
     name: "Venus Rx Love Audit",
     price: 69,
@@ -118,6 +125,7 @@ export const allProducts = [
   },
   {
     id: "toxic-pattern",
+    formChoice: "$69 Toxic Pattern Breaker - Symbolon 4+1, Break the Cycle (7-Day PDF)",
     bestFor: "Understand a difficult cycle",
     name: "Toxic Pattern Breaker",
     price: 69,
@@ -131,12 +139,13 @@ export const allProducts = [
   },
   {
     id: "deep-dive",
+    formChoice: "$85 Deep Dive - Complete Chart + 3-Month Forecast + 10-Card Spread (7-Day PDF)",
     bestFor: "A major decision or transition",
     name: "Deep Dive: Stars + Cards",
     price: 85,
     time: "7 days",
     pages: "10pg PDF",
-    cards: "7-10 cards + complete chart",
+    cards: "10 cards + complete chart",
     desc: "Every planet, every house, 3-month forecast, week-by-week action plan.",
     tags: ["career", "purpose", "love"],
     tier: "deep",
@@ -144,6 +153,7 @@ export const allProducts = [
   },
   {
     id: "souls-blueprint",
+    formChoice: "$85 Soul's Blueprint 🔥 - Life Purpose + Karmic Patterns + Spiritual Gifts (7-Day PDF)",
     bestFor: "Your purpose and direction",
     name: "Soul's Blueprint",
     price: 85,
@@ -157,6 +167,7 @@ export const allProducts = [
   },
   {
     id: "compatibility",
+    formChoice: "$89 Ultimate Compatibility - Both Charts + Stay/Go Verdict (7-Day PDF)",
     bestFor: "Your relationship dynamics",
     name: "Ultimate Compatibility",
     price: 89,
@@ -170,6 +181,7 @@ export const allProducts = [
   },
   {
     id: "symbolon-depth",
+    formChoice: "$119 Symbolon Depth Psychology 🔮 - 5+1 Cards × Full Chart × Today's Sky (7-10 Day PDF)",
     bestFor: "A deeper look at inner patterns",
     name: "Symbolon Depth Psychology",
     price: 119,
@@ -183,6 +195,7 @@ export const allProducts = [
   },
   {
   id: "month-ahead",
+    formChoice: "$45 Month Ahead - For Repeat Clients Only (Week-by-Week Timing + Daily Green/Red Lights)",
     bestFor: "Your next month, in focus",
   name: "Month Ahead: Your Cosmic Weather",
   price: 45,
